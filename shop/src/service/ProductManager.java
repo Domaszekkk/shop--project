@@ -1,3 +1,7 @@
+package service;
+
+import model.Product;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -12,7 +16,7 @@ public class ProductManager {
         products.removeIf(p -> p.getId().equals(id));
     }
 
-    Product findProduct(String id) {
+    public Product findProduct(String id) {
         for (Product p : products) {
             if (p.getId().equals(id)) {
                 return p;
@@ -21,12 +25,7 @@ public class ProductManager {
         return null;
     }
 
-    void displayProducts() {
-        for (Product p : products) {
-            System.out.printf("id: %s name: %s price: %s%n",
-                    p.getId(),
-                    p.getName(),
-                    p.getBasePrice());
-        }
+    public List<Product> getProducts() {
+        return products;
     }
 }

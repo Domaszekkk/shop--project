@@ -1,3 +1,7 @@
+package model;
+
+import service.OrderProcessor;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,7 +25,8 @@ public class Cart {
     public List<CartItem> getItems() {
         return items;
     }
-   public Order placeOrder(OrderProcessor processor) {
+
+    public Order placeOrder(OrderProcessor processor) {
         return processor.createOrder(this);
-   }
+    }
 }

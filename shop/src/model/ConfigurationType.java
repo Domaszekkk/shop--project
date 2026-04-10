@@ -1,3 +1,5 @@
+package model;
+
 public enum ConfigurationType {
     CPU,
     RAM,

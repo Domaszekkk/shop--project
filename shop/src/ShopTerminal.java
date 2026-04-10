@@ -1,3 +1,8 @@
+import model.*;
+import service.DisplayService;
+import service.OrderProcessor;
+import service.ProductManager;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -7,12 +12,14 @@ public class ShopTerminal {
     private final Cart cart;
     private final OrderProcessor orderProcessor;
     private final Scanner scanner;
+    private final DisplayService displayService;
 
     public ShopTerminal() {
         this.productManager = new ProductManager();
         this.cart = new Cart();
         this.orderProcessor = new OrderProcessor();
         this.scanner = new Scanner(System.in);
+        this.displayService = new DisplayService();
     }
 
     public void start() {
