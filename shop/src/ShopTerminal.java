@@ -52,32 +52,33 @@ public class ShopTerminal {
     }
 
     public void showProducts() {
-        productManager.displayProducts();
+        displayService.showProducts(productManager.getProducts());
     }
 
     public void addToCart() {
-        System.out.printf("enter product id: ");
+        displayService.ask("enter product id: ");
         String id = scanner.nextLine();
         Product product = productManager.findProduct(id);
         if (product == null) {
-            System.out.printf("product not found%n");
+            System.out.printf("product not found");
             return;
         }
-        System.out.printf("enter quantity: ");
+        displayService.ask("enter quantity: ");
         long quantity = scanner.nextLong();
         scanner.nextLine();
         List<Configuration> configs = new ArrayList<>();
         CartItem item = new CartItem(product, quantity, configs);
         cart.addItem(item);
-        System.out.printf("added to cart%n");
+        displayService.showMessage("added to cart");
     }
 
     public void showCart() {
-        cart.displayCart();
+        displayService.showCart(cart.getItems());
     }
 
     public void placeOrder() {
         Order order = cart.placeOrder(orderProcessor);
-        System.out.printf("order placed, total: %s%n", order.getTotalPrice());
+        displayService.showOrder(order);
+        displayService.showMessage("order placed");
     }
 }
