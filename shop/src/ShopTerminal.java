@@ -2,6 +2,7 @@ import model.*;
 import service.DisplayService;
 import service.OrderProcessor;
 import service.ProductManager;
+import service.TimeService;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -13,13 +14,15 @@ public class ShopTerminal {
     private final OrderProcessor orderProcessor;
     private final Scanner scanner;
     private final DisplayService displayService;
+    private final TimeService timeService;
 
     public ShopTerminal() {
         this.productManager = new ProductManager();
         this.cart = new Cart();
-        this.orderProcessor = new OrderProcessor();
         this.scanner = new Scanner(System.in);
         this.displayService = new DisplayService();
+        this.timeService = new TimeService();
+        this.orderProcessor = new OrderProcessor(timeService);
     }
 
     public void start() {

@@ -6,11 +6,15 @@ import model.Cart;
 
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
 
 
 public class OrderProcessor {
+    private final TimeService timeService;
+
+    public OrderProcessor(TimeService timeService) {
+        this.timeService = timeService;
+    }
 
     public Order createOrder(Cart cart) {
         List<CartItem> items = cart.getItems();
@@ -24,7 +28,7 @@ public class OrderProcessor {
                     return itemPrice.multiply(BigDecimal.valueOf(item.getQuantity()));
                 })
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        return new Order("Order1", items, totalPrice, LocalDateTime.now());
+        return new Order("Order1", items, totalPrice, timeService.getCurrentTime());
     }
 
 }
