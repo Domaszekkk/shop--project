@@ -1,5 +1,6 @@
 package service;
 
+import exception.ProductNotFoundException;
 import model.Product;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class ProductManager {
                 return p;
             }
         }
-        return null;
+        throw new ProductNotFoundException("product with id " + id + " not found");
     }
 
     public List<Product> getProducts() {

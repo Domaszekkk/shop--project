@@ -1,7 +1,7 @@
 package model;
 
+import exception.EmptyCartException;
 import service.OrderProcessor;
-import model.CartItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +18,9 @@ public class Cart {
     }
 
     public Order placeOrder(OrderProcessor processor) {
+        if (items.isEmpty()) {
+            throw new EmptyCartException("cart is empty");
+        }
         return processor.createOrder(this);
     }
 }
