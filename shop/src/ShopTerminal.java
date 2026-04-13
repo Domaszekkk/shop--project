@@ -1,3 +1,6 @@
+import exception.EmptyCartException;
+import exception.InvalidQuantityException;
+import exception.ProductNotFoundException;
 import model.*;
 import service.DisplayService;
 import service.OrderProcessor;
@@ -61,18 +64,24 @@ public class ShopTerminal {
     public void addToCart() {
         displayService.ask("enter product id: ");
         String id = scanner.nextLine();
-        Product product = productManager.findProduct(id);
-        if (product == null) {
-            System.out.printf("product not found");
-            return;
+        try {
+            Product product = productManager.findProduct(id);
+
+            displayService.ask("enter quantity: ");
+            long quantity = scanner.nextLong();
+            if (quantity <= 0) {
+                throw new InvalidQuantityException("quantity must be more than 0");
+            }
+            scanner.nextLine();
+
+            List<Configuration> configs = new ArrayList<>();
+            CartItem item = new CartItem(product, quantity, configs);
+            cart.addItem(item);
+            displayService.showMessage("added to cart");
+
+        } catch (ProductNotFoundException | InvalidQuantityException e) {
+            displayService.showMessage(e.getMessage());
         }
-        displayService.ask("enter quantity: ");
-        long quantity = scanner.nextLong();
-        scanner.nextLine();
-        List<Configuration> configs = new ArrayList<>();
-        CartItem item = new CartItem(product, quantity, configs);
-        cart.addItem(item);
-        displayService.showMessage("added to cart");
     }
 
     public void showCart() {
@@ -80,8 +89,12 @@ public class ShopTerminal {
     }
 
     public void placeOrder() {
-        Order order = cart.placeOrder(orderProcessor);
-        displayService.showOrder(order);
-        displayService.showMessage("order placed");
+        try {
+            Order order = cart.placeOrder(orderProcessor);
+            displayService.showOrder(order);
+            displayService.showMessage("order placed");
+        } catch (EmptyCartException e) {
+            displayService.showMessage(e.getMessage());
+        }
     }
 }
