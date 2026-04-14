@@ -1,3 +1,5 @@
+package ui;
+
 import exception.EmptyCartException;
 import exception.InvalidQuantityException;
 import exception.ProductNotFoundException;
@@ -19,18 +21,21 @@ public class ShopTerminal {
     private final OrderProcessor orderProcessor;
     private final Scanner scanner;
     private final DisplayService displayService;
-    private final TimeService timeService;
     private final OrderRepository orderRepository;
 
-    public ShopTerminal() {
-        ProductRepository productRepository = new ProductRepository();
-        this.productManager = new ProductManager(productRepository);
-        this.cart = new Cart();
-        this.scanner = new Scanner(System.in);
-        this.displayService = new DisplayService();
-        this.timeService = new TimeService();
-        this.orderProcessor = new OrderProcessor(timeService);
-        this.orderRepository= new OrderRepository();
+    public ShopTerminal(ProductManager productManager,
+                        Cart cart,
+                        OrderProcessor orderProcessor,
+                        DisplayService displayService,
+                        Scanner scanner,
+                        OrderRepository orderRepository) {
+
+        this.productManager = productManager;
+        this.cart = cart;
+        this.orderProcessor = orderProcessor;
+        this.displayService = displayService;
+        this.scanner = scanner;
+        this.orderRepository = orderRepository;
     }
 
     public void start() {
