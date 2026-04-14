@@ -2,10 +2,12 @@ import exception.EmptyCartException;
 import exception.InvalidQuantityException;
 import exception.ProductNotFoundException;
 import model.*;
+import repository.OrderRepository;
 import service.DisplayService;
 import service.OrderProcessor;
 import service.ProductManager;
 import service.TimeService;
+import repository.ProductRepository;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -18,14 +20,17 @@ public class ShopTerminal {
     private final Scanner scanner;
     private final DisplayService displayService;
     private final TimeService timeService;
+    private final OrderRepository orderRepository;
 
     public ShopTerminal() {
-        this.productManager = new ProductManager();
+        ProductRepository productRepository = new ProductRepository();
+        this.productManager = new ProductManager(productRepository);
         this.cart = new Cart();
         this.scanner = new Scanner(System.in);
         this.displayService = new DisplayService();
         this.timeService = new TimeService();
         this.orderProcessor = new OrderProcessor(timeService);
+        this.orderRepository= new OrderRepository();
     }
 
     public void start() {
@@ -91,6 +96,7 @@ public class ShopTerminal {
     public void placeOrder() {
         try {
             Order order = cart.placeOrder(orderProcessor);
+            orderRepository.saveOrder(order);
             displayService.showOrder(order);
             displayService.showMessage("order placed");
         } catch (EmptyCartException e) {
