@@ -53,7 +53,7 @@ public class OrderRepository {
         }
     }
     // zapisuje zamówienie do pliku w czytelnym formacie
-    // generuje unikalne ID i zapisuje finalną cenę (po rabacie)
+    // generuje unikalne i zapisuje finalną cenę (po rabacie)
     public synchronized void saveOrder(Order order, BigDecimal finalPrice) {
         try {
             File file = ensureFileExists();
