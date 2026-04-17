@@ -5,7 +5,8 @@ import service.OrderProcessor;
 
 import java.util.ArrayList;
 import java.util.List;
-
+// reprezentuje koszyk usera
+// przechowuje produkty wybrane przed złożeniem zamówienia
 public class Cart {
     private final List<CartItem> items = new ArrayList<>();
 

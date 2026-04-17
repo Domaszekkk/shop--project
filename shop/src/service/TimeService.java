@@ -1,9 +1,10 @@
 package service;
 
-import java.time.LocalDateTime;
+
+import java.time.Instant;
 
 public class TimeService {
-    public LocalDateTime getCurrentTime() {
-        return LocalDateTime.now();
+    public Instant getCurrentTime() {
+        return Instant.now();
     }
 }
