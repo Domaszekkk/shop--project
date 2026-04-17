@@ -2,27 +2,26 @@ package service;
 
 import model.Product;
 
-import java.util.List;
 import java.util.ArrayList;
-
+import java.util.List;
+import java.util.Optional;
+// zarządza produktami w pamięci (bez bazy danych)
+// odpowiada za dodawanie i wyszukiwanie produktów
 public class ProductManager {
-    List<Product> products = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();
 
-    void addProduct(Product product) {
+    public void addProduct(Product product) {
         products.add(product);
     }
 
-    void removeProduct(String id) {
+    public void removeProduct(String id) {
         products.removeIf(p -> p.getId().equals(id));
     }
 
-    public Product findProduct(String id) {
-        for (Product p : products) {
-            if (p.getId().equals(id)) {
-                return p;
-            }
-        }
-        return null;
+    public Optional<Product> findProduct(String id) {
+        return products.stream()
+                .filter(p -> p.getId().equals(id))
+                .findFirst();
     }
 
     public List<Product> getProducts() {
