@@ -1,9 +1,18 @@
 package model;
 
 public enum ConfigurationType {
-    CPU,
-    RAM,
-    COLOR,
-    BATTERY,
-    ACCESSORY,
+    RAM("RAM"),
+    PROCESSOR("Processor"),
+    COLOR("Color"),
+    ACCESSORIES("Accessories"),
+    SCREEN_SIZE("Screen Size");
+    private final String name;
+
+    ConfigurationType(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
 }

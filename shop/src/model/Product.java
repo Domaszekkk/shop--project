@@ -2,27 +2,25 @@ package model;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 public class Product {
     private final String id;
     private final String name;
-    private final ProductType productType;
     private final BigDecimal basePrice;
-    private final List<Configuration> availableConfigurations;
-    private final long quantity;
+    private final Map<ConfigurationType, List<Configuration>> availableConfigurations;
 
     public Product(String id,
                    String name,
                    ProductType productType,
                    BigDecimal basePrice,
-                   List<Configuration> availableConfigurations,
+                   Map<ConfigurationType, List<Configuration>> availableConfigurations,
                    long quantity) {
+
         this.id = id;
         this.name = name;
-        this.productType = productType;
         this.basePrice = basePrice;
         this.availableConfigurations = availableConfigurations;
-        this.quantity = quantity;
     }
 
     public String getId() {
@@ -33,21 +31,11 @@ public class Product {
         return name;
     }
 
-    public ProductType getProductType() {
-
-        return productType;
-    }
-
     public BigDecimal getBasePrice() {
         return basePrice;
     }
 
-    public List<Configuration> getAvailableConfigurations() {
+    public Map<ConfigurationType, List<Configuration>> getAvailableConfigurations() {
         return availableConfigurations;
     }
-
-    public long getQuantity() {
-        return quantity;
-    }
-
 }
